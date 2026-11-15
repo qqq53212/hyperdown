@@ -41,7 +41,7 @@ class HealthHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=scheduler_loop, daemon=True).start()
-    port = int(os.environ.get("PORT", 8000))
+    port = int(os.environ.get("PORT", 5000))
     print(f"启动保活 HTTP 服务，监听 0.0.0.0:{port}", flush=True)
     server = ThreadingHTTPServer(("0.0.0.0", port), HealthHandler)
     server.serve_forever()
